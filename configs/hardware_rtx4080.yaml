@@ -1,0 +1,6 @@
+name: NVIDIA GeForce RTX 4080
+supports_bf16: true
+has_xformers: false
+has_flash_attn: false
+supports_flash_attn: true
+vram_gb: 16.0

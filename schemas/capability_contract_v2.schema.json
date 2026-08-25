@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LvPinxin/DiffConfigTuner/main/schemas/capability_contract_v2.schema.json",
+  "title": "DiffConfigTuner Capability Contract Record v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_id",
+    "configuration_key",
+    "raw_configuration",
+    "matched_capability_rules",
+    "capability_legal",
+    "study_candidate",
+    "study_selection_basis",
+    "evidence_record_available",
+    "measurement_attempted",
+    "measurement_status",
+    "objective_complete",
+    "offline_replay_eligible"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "context_id": {"type": "string", "minLength": 1},
+    "configuration_key": {"type": "string", "minLength": 1},
+    "raw_configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num_steps", "cfg_scale", "scheduler", "dtype", "attn_impl", "image_size"],
+      "properties": {
+        "num_steps": {"type": "integer", "minimum": 1},
+        "cfg_scale": {"type": "number"},
+        "scheduler": {"type": "string", "minLength": 1},
+        "dtype": {"type": "string", "minLength": 1},
+        "attn_impl": {"type": "string", "minLength": 1},
+        "image_size": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "matched_capability_rules": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "primary_exclusion_rule": {"type": ["string", "null"]},
+    "capability_legal": {"type": "boolean"},
+    "study_candidate": {"type": "boolean"},
+    "study_selection_basis": {"const": "declared_configuration_key_set_without_objective_values"},
+    "study_exclusion_reason": {"type": ["string", "null"]},
+    "evidence_record_available": {"type": "boolean"},
+    "measurement_attempted": {"type": "boolean"},
+    "measurement_status": {
+      "enum": ["not_attempted", "ok", "unsupported", "oom", "error", "missing"]
+    },
+    "execution_failure_type": {"type": ["string", "null"]},
+    "execution_failure_message": {"type": ["string", "null"]},
+    "objective_complete": {"type": "boolean"},
+    "offline_replay_eligible": {"type": "boolean"},
+    "observed_objectives": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["latency_ms", "peak_vram_gb", "lpips_score"],
+      "properties": {
+        "latency_ms": {"type": "number"},
+        "peak_vram_gb": {"type": "number"},
+        "lpips_score": {"type": "number"}
+      }
+    }
+  }
+}

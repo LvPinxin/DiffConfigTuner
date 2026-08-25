@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/LvPinxin/DiffConfigTuner/main/schemas/capability_contract.schema.json",
+  "title": "DiffConfigTuner Capability Contract Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "context_id",
+    "configuration_key",
+    "raw_configuration",
+    "matched_capability_rules",
+    "capability_legal",
+    "execution_status",
+    "study_included"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "context_id": {"type": "string", "minLength": 1},
+    "configuration_key": {"type": "string", "minLength": 1},
+    "raw_configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num_steps", "cfg_scale", "scheduler", "dtype", "attn_impl"],
+      "properties": {
+        "num_steps": {"type": "integer", "minimum": 1},
+        "cfg_scale": {"type": "number"},
+        "scheduler": {"type": "string", "minLength": 1},
+        "dtype": {"type": "string", "minLength": 1},
+        "attn_impl": {"type": "string", "minLength": 1},
+        "image_size": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "matched_capability_rules": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "primary_exclusion_rule": {"type": ["string", "null"]},
+    "capability_legal": {"type": "boolean"},
+    "execution_status": {
+      "enum": ["not_attempted", "ok", "unsupported", "oom", "error", "missing"]
+    },
+    "execution_failure_type": {"type": ["string", "null"]},
+    "execution_failure_message": {"type": ["string", "null"]},
+    "study_included": {"type": "boolean"},
+    "study_exclusion_reason": {"type": ["string", "null"]},
+    "observed_objectives": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "latency_ms": {"type": "number"},
+        "peak_vram_gb": {"type": "number"},
+        "lpips_score": {"type": "number"}
+      }
+    }
+  }
+}

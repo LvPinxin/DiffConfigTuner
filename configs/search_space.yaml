@@ -1,0 +1,5 @@
+num_steps: [10, 15, 20, 25, 30, 40, 50]
+cfg_scale: [4.0, 5.0, 6.0, 7.0, 7.5, 8.0]
+scheduler: [ddim, dpmpp_2m, euler, lcm]
+dtype: [fp16, bf16]
+attn_impl: [xformers, flash_attn, sdpa, vanilla]

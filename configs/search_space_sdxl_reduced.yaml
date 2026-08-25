@@ -1,0 +1,16 @@
+# Reduced SDXL legal space for v2 model-generalization experiments.
+#
+# This space keeps the main deployment trade-off dimensions:
+# - denoising steps
+# - CFG scale
+# - scheduler
+#
+# dtype and attention implementation are fixed to fp16+sdpa to keep the
+# SDXL generalization experiment affordable on a shared A100 while avoiding
+# unsupported/runtime-fragile combinations.
+search_space:
+  num_steps: [10, 20, 30, 50]
+  cfg_scale: [5.0, 7.5, 8.0]
+  scheduler: [ddim, dpmpp_2m]
+  dtype: [fp16]
+  attn_impl: [sdpa]

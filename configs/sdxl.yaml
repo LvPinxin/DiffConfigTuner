@@ -1,0 +1,7 @@
+name: sdxl
+model_id: stabilityai/stable-diffusion-xl-base-1.0
+image_size: 512
+capability:
+  supports_lcm: false
+  supports_bf16: true
+  supports_flash_attn: true

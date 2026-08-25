@@ -1,0 +1,7 @@
+name: sd15_public
+model_id: stable-diffusion-v1-5/stable-diffusion-v1-5
+image_size: 512
+capability:
+  supports_lcm: false
+  supports_bf16: true
+  supports_flash_attn: true

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "status",
+    "method_id",
+    "implementation_amendment",
+    "directions",
+    "candidate_space",
+    "objectives",
+    "source_prior",
+    "residual_surrogate",
+    "budget",
+    "initial_design",
+    "continuation",
+    "evaluation",
+    "statistics",
+    "recovery",
+    "visibility_contract",
+    "ledger",
+    "outputs",
+    "freeze_rule"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"const": "frozen"},
+    "method_id": {"const": "source_prior_residual_gp_qehvi"},
+    "implementation_amendment": {
+      "const": "SOURCE_AWARE_TRANSFER_PROTOCOL_AMENDMENT_001.md"
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "seeds"],
+        "properties": {
+          "seeds": {
+            "type": "array",
+            "minItems": 20,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "items": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "candidate_space": {
+      "type": "object",
+      "required": ["expected_keys_per_context", "proposal_domain"],
+      "properties": {
+        "expected_keys_per_context": {"const": 420},
+        "proposal_domain": {"const": "unobserved_target_keys_only"}
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "total_unique_target_observations",
+        "initial_target_observations",
+        "continuation_target_observations"
+      ],
+      "properties": {
+        "total_unique_target_observations": {"const": 50},
+        "initial_target_observations": {"const": 20},
+        "continuation_target_observations": {"const": 30}
+      }
+    },
+    "source_prior": {
+      "type": "object",
+      "required": ["type", "target_objective_access", "missing_key_policy"],
+      "properties": {
+        "type": {"const": "exact_configuration_key_lookup"},
+        "target_objective_access": {"const": "forbidden"},
+        "missing_key_policy": {"const": "protocol_error"}
+      }
+    },
+    "residual_surrogate": {
+      "type": "object",
+      "required": [
+        "model",
+        "residual_definition",
+        "kernel",
+        "fitting_optimizer",
+        "fitting_max_iterations_per_attempt",
+        "primary_alpha",
+        "retry_alpha"
+      ],
+      "properties": {
+        "model": {"const": "sklearn_gaussian_process_regressor_on_target_residuals"},
+        "fitting_optimizer": {"const": "scipy_lbfgsb_via_sklearn"},
+        "fitting_max_iterations_per_attempt": {"const": 50},
+        "primary_alpha": {"const": 1e-10},
+        "retry_alpha": {"const": 0.0001}
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "required": ["root", "expected_seeded_runs", "required_per_run"],
+      "properties": {
+        "expected_seeded_runs": {"const": 40},
+        "required_per_run": {"type": "array", "minItems": 10, "uniqueItems": true}
+      }
+    }
+  }
+}
